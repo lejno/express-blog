@@ -1,0 +1,48 @@
+extends layout
+
+block content
+
+  .recipe-detail
+    h1.recipe-title #{recipe.name}
+
+    img.recipe-image(src=recipe.img, alt=recipe.name)
+
+    .recipe-section
+      h2.recipe-heading Ingredients
+      p.recipe-text= recipe.ingredients
+
+    .recipe-section
+      h2.recipe-heading Preparation
+      p.recipe-text= recipe.preparation
+
+      
+
+    if canManage
+      .mt-3
+        a.btn.btn-outline-primary.me-2(href=`/recipes/${recipe._id}/update`) Edit
+        a.btn.btn-outline-danger(href=`/recipes/${recipe._id}/delete`) Delete
+
+    if isLoggedIn
+      form(method='POST' action=`/recipes/${recipe._id}/comment`)
+        div.form-group
+          input#text.form-control(type='text', placeholder='Write something nice' name='text' required)
+        button.btn.btn-primary(type='submit') Submit    
+
+
+    .comments-section
+        h3 Comments
+
+        if comments.length > 0
+          for comment in comments 
+            .comment
+              p.comment-author 
+                strong= comment.author.name
+                small.text-muted  • #{new Date(comment.createdAt).toLocaleString()}
+            p.comment-text= comment.text
+
+        else  
+          p No comments yet.
+
+
+
+

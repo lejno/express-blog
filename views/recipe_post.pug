@@ -1,0 +1,25 @@
+extends layout
+
+block content
+  h1=title
+
+  form(method='POST')
+    div.form-group
+      label(for='name') Recipe Name:
+      input#name.form-control(type='text', placeholder='Recipe name' name='name' required value=(undefined===recipe ? '' : recipe.name))
+    div.form-group
+      label(for='img') Image URL:
+      input#img.form-control(type='text', placeholder='https://example.com/image.jpg' name='img' required value=(undefined===recipe ? '' : recipe.img))
+    div.form-group
+      label(for='ingredients') Ingredients:
+      textarea#ingredients.form-control(name='ingredients' rows='4' required)= (undefined===recipe ? '' : recipe.ingredients)
+    div.form-group
+      label(for='preparation') Preparation:
+      textarea#preparation.form-control(name='preparation' rows='6' required)= (undefined===recipe ? '' : recipe.preparation)
+      
+    button.btn.btn-primary(type='submit') Submit
+
+  if errors
+    ul
+      for error in errors
+        li!= error.msg

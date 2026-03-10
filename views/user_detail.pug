@@ -1,0 +1,17 @@
+extends layout
+
+block content
+	h1= title
+
+	if user
+		p
+			strong Name:
+			|  #{user.name}
+		p
+			strong Email:
+			|  #{user.email}
+		p
+			strong User ID:
+			|  #{user._id}
+	else
+		p User not found.

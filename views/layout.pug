@@ -1,0 +1,68 @@
+doctype html
+html(lang='en')
+  head
+    title= title
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css')
+    script(defer, src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js')
+    link(rel='stylesheet', href='/stylesheets/style.css')
+  body
+    header.p-3.mb-3.border-bottom
+      .container
+        .d-flex.flex-wrap.align-items-center.justify-content-center.justify-content-lg-start
+          a.d-flex.align-items-center.mb-2.mb-lg-0.text-dark.text-decoration-none(href='/')
+            span.fw-semibold Express Recipes
+
+          ul.nav.col-12.col-lg-auto.me-lg-auto.mb-2.justify-content-center.mb-md-0
+            li.nav-item
+              a.nav-link.px-2.link-secondary(href='/') Home
+            li.nav-item.dropdown
+              a.nav-link.px-2.link-dark.dropdown-toggle(href='#', role='button', data-bs-toggle='dropdown', aria-expanded='false')  Recipes
+         
+              ul.dropdown-menu 
+                li
+                  a.dropdown-item(href='/recipes') All recipes
+                li
+                  a.dropdown-item(href='#') New recipe
+                li
+                  hr.dropdown-divider
+                li
+                  a.dropdown-item(href='#') Random pick
+            li.nav-item
+              a.nav-link.px-2.link-dark(href='#') Inventory
+            li.nav-item
+              a.nav-link.px-2.link-dark(href='#') Customers
+            li.nav-item
+              a.nav-link.px-2.link-dark(href='#') Products
+
+
+          form#site-search-form(action='/recipes/search' method='get' autocomplete='off')
+            input#site-search-input.form-control(type='search' name='q' placeholder='Search recipes...')
+            ul#site-search-results.list-group.d-none
+          script(src='/javascripts/recipe-search.js')
+            
+
+            
+
+          if !isLoggedIn   
+            .text-end 
+              a.nav-link.sign-in-link.px-2(href='/login') Sign In  
+
+          if isLoggedIn
+            .dropdown.text-end
+              a.d-block.link-dark.text-decoration-none.dropdown-toggle(href='#', id='dropdownUser1', data-bs-toggle='dropdown', aria-expanded='false')
+                img.rounded-circle(src='https://github.com/mdo.png', alt='mdo', width='32', height='32')
+              ul.dropdown-menu.text-small(aria-labelledby='dropdownUser1')
+                li
+                  a.dropdown-item(href='/recipes/create') New post...
+                li
+                  a.dropdown-item(href='#') Settings
+                li
+                  a.dropdown-item(href='/users/me') Profile
+                li
+                  hr.dropdown-divider
+                li
+                  a.dropdown-item(href='/logout') Sign out
+    .container
+      block content

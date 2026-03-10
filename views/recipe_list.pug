@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  h1= title
+
+  if recipe_list.length
+    ul
+      each recipe in recipe_list
+        li
+          a(href=recipe.url) #{recipe.name}
+
+  else
+    if searchQuery
+      p No recipes matched "#{searchQuery}".
+    else
+      p There are no recipes.
